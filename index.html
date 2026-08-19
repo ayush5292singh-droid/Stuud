@@ -1,0 +1,3365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#635bff">
+<title>StudySphere</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--bg:#f4f6fb;
+--card:#fff;
+--text:#172033;
+--muted:#737b8c;
+--border:#e3e7ef;
+--primary:#635bff;
+--secondary:#8b5cf6;
+--danger:#ef4444;
+--success:#10b981;
+--warning:#f59e0b;
+--shadow:0 12px 35px rgba(20,30,70,.08)
+}
+
+body.dark{
+--bg:#0b1020;
+--card:#151b30;
+--text:#f5f7ff;
+--muted:#9ca7c0;
+--border:#29314a;
+--shadow:0 12px 35px rgba(0,0,0,.3)
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,Inter,sans-serif;
+min-height:100vh;
+transition:.25s
+}
+
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+
+.app{display:flex;min-height:100vh}
+
+.sidebar{
+width:255px;
+position:fixed;
+left:0;
+top:0;
+bottom:0;
+background:var(--card);
+border-right:1px solid var(--border);
+padding:20px 14px;
+z-index:100
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+padding:5px 10px 25px
+}
+
+.logo-icon{
+width:44px;
+height:44px;
+display:grid;
+place-items:center;
+color:white;
+font-weight:bold;
+font-size:22px;
+border-radius:14px;
+background:linear-gradient(135deg,var(--primary),var(--secondary))
+}
+
+.logo span{color:var(--primary)}
+
+.nav{display:grid;gap:5px}
+
+.nav button{
+background:transparent;
+color:var(--muted);
+padding:13px;
+text-align:left;
+border-radius:12px
+}
+
+.nav button:hover,
+.nav button.active{
+color:var(--primary);
+background:rgba(99,91,255,.1)
+}
+
+.side-bottom{
+position:absolute;
+left:14px;
+right:14px;
+bottom:18px
+}
+
+.mode{
+width:100%;
+padding:12px;
+border-radius:12px;
+background:var(--bg);
+color:var(--text)
+}
+
+.main{
+margin-left:255px;
+width:calc(100% - 255px);
+padding:24px
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:22px
+}
+
+.topbar h1{font-size:25px}
+
+.small{
+font-size:13px;
+color:var(--muted)
+}
+
+.actions{
+display:flex;
+gap:8px
+}
+
+.icon{
+width:42px;
+height:42px;
+border-radius:12px;
+background:var(--card);
+color:var(--text);
+border:1px solid var(--border)
+}
+
+.mobile{display:none}
+
+.section{
+display:none;
+animation:fade .2s
+}
+
+.section.active{display:block}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(5px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:19px;
+padding:20px;
+box-shadow:var(--shadow)
+}
+
+.card-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:17px
+}
+
+.hero{
+padding:28px;
+border-radius:25px;
+color:white;
+background:
+radial-gradient(circle at 90% 10%,rgba(255,255,255,.2),transparent 25%),
+linear-gradient(135deg,#635bff,#8b5cf6);
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+
+.hero h2{
+font-size:28px;
+margin-bottom:7px
+}
+
+.hero p{opacity:.9}
+
+.hero button{
+margin-top:16px;
+background:white;
+color:#635bff;
+padding:12px 17px;
+border-radius:11px;
+font-weight:bold
+}
+
+.ring{
+width:110px;
+height:110px;
+border-radius:50%;
+display:grid;
+place-items:center;
+background:conic-gradient(white 0 72%,rgba(255,255,255,.2) 72%);
+position:relative
+}
+
+.ring:after{
+content:"";
+position:absolute;
+width:78px;
+height:78px;
+background:#725fff;
+border-radius:50%
+}
+
+.ring span{
+z-index:2;
+font-weight:bold
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:14px;
+margin:17px 0
+}
+
+.stat{
+padding:18px;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:17px;
+box-shadow:var(--shadow)
+}
+
+.stat .emoji{
+font-size:23px;
+margin-bottom:9px
+}
+
+.stat h3{font-size:23px}
+
+.stat p{
+font-size:12px;
+color:var(--muted);
+margin-top:4px
+}
+
+.grid2{
+display:grid;
+grid-template-columns:1.4fr 1fr;
+gap:17px
+}
+
+.quick{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px
+}
+
+.quick button{
+padding:15px;
+text-align:left;
+border-radius:13px;
+background:var(--bg);
+color:var(--text);
+border:1px solid var(--border)
+}
+
+.quick button:hover{
+border-color:var(--primary)
+}
+
+.quick b{
+display:block;
+margin-bottom:4px
+}
+
+input,textarea,select{
+width:100%;
+padding:12px 13px;
+border-radius:11px;
+border:1px solid var(--border);
+background:var(--bg);
+color:var(--text);
+outline:none
+}
+
+textarea{
+min-height:130px;
+resize:vertical
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+border-color:var(--primary)
+}
+
+.primary{
+padding:12px 17px;
+border-radius:11px;
+color:white;
+font-weight:bold;
+background:linear-gradient(135deg,var(--primary),var(--secondary))
+}
+
+.secondary{
+padding:11px 15px;
+border-radius:11px;
+color:var(--text);
+background:var(--bg);
+border:1px solid var(--border)
+}
+
+.danger{
+color:var(--danger);
+background:transparent
+}
+
+.row{
+display:flex;
+gap:9px;
+align-items:center
+}
+
+.wrap{
+display:flex;
+flex-wrap:wrap;
+gap:9px
+}
+
+.notes-grid{
+margin-top:18px;
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+gap:14px
+}
+
+.note{
+padding:17px;
+border-radius:17px;
+background:var(--card);
+border:1px solid var(--border);
+box-shadow:var(--shadow)
+}
+
+.note.pinned{
+border:2px solid var(--primary)
+}
+
+.note h3{margin-bottom:8px}
+
+.note p{
+color:var(--muted);
+line-height:1.55;
+white-space:pre-wrap
+}
+
+.note-footer{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:15px
+}
+
+.task-form{
+display:grid;
+grid-template-columns:2fr 1fr 1fr auto;
+gap:8px
+}
+
+.task-list{
+display:grid;
+gap:11px;
+margin-top:18px
+}
+
+.task{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:17px;
+border-radius:17px;
+background:var(--card);
+border:1px solid var(--border)
+}
+
+.task.overdue{
+border-left:4px solid var(--danger)
+}
+
+.task.completed{
+opacity:.55
+}
+
+.task.completed h3{
+text-decoration:line-through
+}
+
+.check{
+width:25px;
+height:25px;
+border-radius:7px;
+border:2px solid var(--primary);
+background:transparent;
+color:var(--primary)
+}
+
+.task-time{
+font-size:12px;
+color:var(--muted);
+margin-top:4px
+}
+
+.calendar{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:20px;
+padding:20px
+}
+
+.cal-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px
+}
+
+.cal-grid{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:6px
+}
+
+.cal-name{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:7px
+}
+
+.cal-day{
+min-height:72px;
+padding:8px;
+border:1px solid var(--border);
+border-radius:10px;
+background:var(--bg);
+cursor:pointer
+}
+
+.cal-day:hover{
+border-color:var(--primary)
+}
+
+.cal-day.today{
+border:2px solid var(--primary)
+}
+
+.cal-day.has{
+background:rgba(99,91,255,.1)
+}
+
+.dot{
+width:6px;
+height:6px;
+border-radius:50%;
+background:var(--primary);
+display:inline-block;
+margin-left:3px
+}
+
+.pyqhero{
+padding:30px;
+border-radius:25px;
+color:white;
+background:linear-gradient(135deg,#635bff,#8b5cf6);
+margin-bottom:17px
+}
+
+.pyqhero h2{
+font-size:30px;
+margin:10px 0
+}
+
+.pyqhero p{
+max-width:700px;
+line-height:1.6;
+opacity:.9
+}
+
+.badge{
+display:inline-block;
+padding:6px 10px;
+border-radius:20px;
+font-size:11px;
+background:rgba(255,255,255,.15)
+}
+
+.exam-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+gap:14px
+}
+
+.exam{
+cursor:pointer;
+transition:.2s
+}
+
+.exam:hover{
+transform:translateY(-4px);
+border-color:var(--primary)
+}
+
+.exam-icon{
+width:52px;
+height:52px;
+display:grid;
+place-items:center;
+background:rgba(99,91,255,.1);
+border-radius:15px;
+font-size:27px
+}
+
+.exam h3{margin-top:14px}
+
+.year-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
+gap:10px;
+margin-top:16px
+}
+
+.year{
+padding:17px;
+border-radius:14px;
+border:1px solid var(--border);
+background:var(--bg);
+cursor:pointer
+}
+
+.year:hover{
+border-color:var(--primary)
+}
+
+.timer{
+text-align:center;
+padding:25px
+}
+
+.timer-circle{
+width:230px;
+height:230px;
+margin:15px auto;
+border-radius:50%;
+display:grid;
+place-items:center;
+background:conic-gradient(var(--primary) 0 70%,var(--bg) 70%);
+position:relative
+}
+
+.timer-circle:after{
+content:"";
+position:absolute;
+width:190px;
+height:190px;
+background:var(--card);
+border-radius:50%
+}
+
+.timer-number{
+position:relative;
+z-index:2;
+font-size:43px;
+font-weight:bold
+}
+
+.flash{
+max-width:600px;
+min-height:260px;
+margin:15px auto;
+display:grid;
+place-items:center;
+text-align:center;
+padding:35px;
+border-radius:22px;
+border:1px solid var(--border);
+background:var(--card);
+box-shadow:var(--shadow);
+cursor:pointer
+}
+
+.flash h2{font-size:26px}
+
+.quiz-question{
+padding:18px;
+border-radius:17px;
+background:var(--bg);
+margin-bottom:10px
+}
+
+.option{
+display:block;
+width:100%;
+text-align:left;
+padding:12px;
+margin-top:7px;
+border:1px solid var(--border);
+border-radius:10px;
+background:var(--card);
+color:var(--text)
+}
+
+.option.correct{
+border-color:var(--success);
+background:rgba(16,185,129,.12)
+}
+
+.option.wrong{
+border-color:var(--danger);
+background:rgba(239,68,68,.12)
+}
+
+.battle{
+text-align:center
+}
+
+.battle-score{
+display:flex;
+justify-content:center;
+gap:30px;
+margin:20px 0
+}
+
+.big-score{
+font-size:38px;
+font-weight:bold;
+color:var(--primary)
+}
+
+.battle-question{
+font-size:22px;
+line-height:1.5;
+margin:25px 0
+}
+
+.battle-options{
+display:grid;
+gap:10px;
+max-width:600px;
+margin:auto
+}
+
+.battle-option{
+padding:16px;
+border-radius:13px;
+background:var(--bg);
+border:1px solid var(--border);
+color:var(--text);
+text-align:left
+}
+
+.battle-option:hover{
+border-color:var(--primary)
+}
+
+.battle-option.good{
+background:rgba(16,185,129,.15);
+border-color:var(--success)
+}
+
+.battle-option.bad{
+background:rgba(239,68,68,.15);
+border-color:var(--danger)
+}
+
+.battle-timer{
+font-size:30px;
+font-weight:bold
+}
+
+.level{
+height:12px;
+border-radius:20px;
+background:var(--bg);
+overflow:hidden;
+margin:10px 0
+}
+
+.level div{
+height:100%;
+background:linear-gradient(90deg,var(--primary),var(--secondary))
+}
+
+.countdown-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+gap:15px;
+margin-top:18px
+}
+
+.exam-count{
+padding:20px;
+border-radius:18px;
+background:var(--card);
+border:1px solid var(--border);
+box-shadow:var(--shadow)
+}
+
+.days{
+font-size:38px;
+font-weight:bold;
+color:var(--primary);
+margin:12px 0
+}
+
+.urgent{
+border-left:5px solid var(--danger)
+}
+
+.safe{
+border-left:5px solid var(--success)
+}
+
+@media(max-width:1000px){
+.stats{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:850px){
+
+.sidebar{
+transform:translateX(-100%);
+transition:.25s
+}
+
+.sidebar.open{
+transform:translateX(0)
+}
+
+.main{
+margin-left:0;
+width:100%;
+padding:16px
+}
+
+.mobile{
+display:inline-block
+}
+
+.grid2{
+grid-template-columns:1fr
+}
+
+.hero{
+align-items:flex-start;
+gap:20px
+}
+
+.task-form{
+grid-template-columns:1fr
+}
+}
+
+@media(max-width:600px){
+
+.stats{
+grid-template-columns:repeat(2,1fr)
+}
+
+.quick{
+grid-template-columns:1fr
+}
+
+.topbar h1{
+font-size:20px
+}
+
+.ring{
+display:none
+}
+
+.task{
+align-items:flex-start;
+gap:10px
+}
+
+.task .row{
+flex-wrap:wrap
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+
+<div class="logo">
+<div class="logo-icon">S</div>
+<h2>Study<span>Sphere</span></h2>
+</div>
+
+<div class="nav">
+
+<button class="active" onclick="go('home',this)">🏠 Dashboard</button>
+<button onclick="go('battle',this)">🎮 Study Battle</button>
+<button onclick="go('notes',this)">📝 Notes</button>
+<button onclick="go('pyq',this)">📚 PYQ Library</button>
+<button onclick="go('countdown',this)">⏳ Exam Countdown</button>
+<button onclick="go('calendar',this)">🗓️ Calendar</button>
+<button onclick="go('tasks',this)">✅ Tasks</button>
+<button onclick="go('pomodoro',this)">🍅 Focus Timer</button>
+<button onclick="go('flashcards',this)">🧠 Flashcards</button>
+<button onclick="go('quiz',this)">🎯 Quiz</button>
+<button onclick="go('analytics',this)">📊 Analytics</button>
+<button onclick="go('backup',this)">💾 Backup</button>
+
+</div>
+
+<div class="side-bottom">
+<button class="mode" onclick="toggleDark()">🌙 Appearance</button>
+</div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+
+<div>
+
+<div class="row">
+
+<button class="icon mobile" onclick="toggleMenu()">☰</button>
+
+<h1 id="pageTitle">Your learning cockpit 🚀</h1>
+
+</div>
+
+<p class="small" id="todayText"></p>
+
+</div>
+
+<div class="actions">
+
+<button class="icon" onclick="go('battle')">🎮</button>
+<button class="icon" onclick="toggleDark()">🌙</button>
+
+</div>
+
+</header>
+
+
+<section id="home" class="section active">
+
+<div class="hero">
+
+<div>
+
+<h2>Learn smarter. Every day. 🚀</h2>
+<p>Your personal study command center.</p>
+
+<button onclick="go('battle')">
+⚡ Start Challenge
+</button>
+
+</div>
+
+<div class="ring">
+<span id="heroProgress">0%</span>
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<div class="emoji">📝</div>
+<h3 id="sNotes">0</h3>
+<p>Notes</p>
+</div>
+
+<div class="stat">
+<div class="emoji">✅</div>
+<h3 id="sTasks">0</h3>
+<p>Tasks</p>
+</div>
+
+<div class="stat">
+<div class="emoji">🔥</div>
+<h3 id="sStreak">0</h3>
+<p>Study streak</p>
+</div>
+
+<div class="stat">
+<div class="emoji">🎯</div>
+<h3 id="sDone">0</h3>
+<p>Completed</p>
+</div>
+
+<div class="stat">
+<div class="emoji">🧠</div>
+<h3 id="sCards">0</h3>
+<p>Flashcards</p>
+</div>
+
+</div>
+
+<div class="grid2">
+
+<div class="card">
+
+<div class="card-title">
+<h3>⚡ Quick actions</h3>
+<span class="small">Study faster</span>
+</div>
+
+<div class="quick">
+
+<button onclick="go('battle')">
+<b>🎮 Study Battle</b>
+<span class="small">Test your speed</span>
+</button>
+
+<button onclick="go('notes')">
+<b>📝 Make Note</b>
+<span class="small">Save an important idea</span>
+</button>
+
+<button onclick="go('tasks')">
+<b>⏰ Add Task</b>
+<span class="small">Plan your study block</span>
+</button>
+
+<button onclick="go('pyq')">
+<b>📚 Practice PYQ</b>
+<span class="small">Find official papers</span>
+</button>
+
+<button onclick="go('countdown')">
+<b>⏳ Exam Countdown</b>
+<span class="small">Track your exams</span>
+</button>
+
+<button onclick="go('flashcards')">
+<b>🧠 Flashcards</b>
+<span class="small">Revise actively</span>
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<div class="card-title">
+<h3>💡 Study principle</h3>
+</div>
+
+<p class="small" style="line-height:1.8">
+Don't measure studying only by hours.
+Measure what you can remember,
+explain and solve.
+</p>
+
+<br>
+
+<button class="secondary" onclick="newTip()">
+🔄 New tip
+</button>
+
+<p id="tip" class="small" style="margin-top:12px"></p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="battle" class="section">
+
+<div class="card battle">
+
+<div class="card-title">
+
+<div>
+<h2>🎮 Study Battle</h2>
+<p class="small">Answer as many questions as possible.</p>
+</div>
+
+<div>
+<p class="small">Best Score</p>
+<strong id="bestScore">0</strong>
+</div>
+
+</div>
+
+<div id="battleStart">
+
+<h2 style="margin:25px 0">⚡ Ready for the challenge?</h2>
+
+<p class="small">
+You have 60 seconds.
+Every correct answer gives points.
+</p>
+
+<div class="wrap" style="justify-content:center;margin-top:20px">
+
+<button class="primary" onclick="startBattle()">
+🚀 Start Battle
+</button>
+
+</div>
+
+</div>
+
+<div id="battleGame" style="display:none">
+
+<div class="battle-score">
+
+<div>
+<p class="small">Score</p>
+<div class="big-score" id="battleScore">0</div>
+</div>
+
+<div>
+<p class="small">Question</p>
+<div class="big-score" id="battleNumber">1</div>
+</div>
+
+<div>
+<p class="small">Time</p>
+<div class="battle-timer" id="battleTime">60</div>
+</div>
+
+</div>
+
+<div class="level">
+<div id="battleProgress" style="width:0%"></div>
+</div>
+
+<div class="battle-question" id="battleQuestion"></div>
+
+<div class="battle-options" id="battleOptions"></div>
+
+</div>
+
+<div id="battleEnd" style="display:none">
+
+<h2 style="margin:20px">🏆 Challenge Complete!</h2>
+
+<p class="small">Your score</p>
+
+<div class="big-score" id="finalScore">0</div>
+
+<p id="battleMessage" style="margin:15px"></p>
+
+<button class="primary" onclick="startBattle()">
+🔄 Play Again
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="notes" class="section">
+
+<div class="card">
+
+<div class="card-title">
+<h2>📝 Smart Notes</h2>
+<span class="small">Saved on this device</span>
+</div>
+
+<input id="noteTitle" placeholder="Note title">
+
+<textarea id="noteContent" style="margin-top:9px"
+placeholder="Write your note..."></textarea>
+
+<button class="primary" style="margin-top:9px"
+onclick="saveNote()">
++ Save Note
+</button>
+
+</div>
+
+<div style="margin-top:17px">
+
+<input id="noteSearch"
+placeholder="🔎 Search your notes..."
+oninput="renderNotes()">
+
+</div>
+
+<div id="notesGrid" class="notes-grid"></div>
+
+</section>
+
+
+<section id="pyq" class="section">
+
+<div id="pyqContent">
+
+<div class="pyqhero">
+
+<span class="badge">PYQ VAULT</span>
+
+<h2>Practice like the real exam 📚</h2>
+
+<p>
+Choose an examination and year.
+StudySphere opens the official
+examination authority.
+</p>
+
+</div>
+
+<input id="examSearch"
+placeholder="🔎 Search NEET, JEE, UPSC, CA..."
+oninput="renderExams()"
+style="margin-bottom:16px">
+
+<div id="examGrid" class="exam-grid"></div>
+
+</div>
+
+</section>
+
+
+<section id="countdown" class="section">
+
+<div class="card">
+
+<div class="card-title">
+
+<div>
+<h2>⏳ Exam Countdown</h2>
+<p class="small">Never lose track of an important exam.</p>
+</div>
+
+</div>
+
+<div class="grid2">
+
+<div>
+
+<input id="examName" placeholder="Exam name e.g. IOQM">
+
+<input id="examDate" type="date" style="margin-top:8px">
+
+<button class="primary" style="margin-top:8px"
+onclick="addExam()">
++ Add Exam
+</button>
+
+</div>
+
+<div class="card" style="background:var(--bg);box-shadow:none">
+
+<h3>🎯 Why use it?</h3>
+
+<p class="small" style="line-height:1.7;margin-top:8px">
+See exactly how many days remain.
+Your exams stay saved on this device.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="countdownGrid" class="countdown-grid"></div>
+
+</section>
+
+
+<section id="calendar" class="section">
+
+<div class="calendar">
+
+<div class="cal-head">
+
+<button class="icon" onclick="changeMonth(-1)">‹</button>
+
+<h2 id="monthTitle"></h2>
+
+<button class="icon" onclick="changeMonth(1)">›</button>
+
+</div>
+
+<div id="calendarGrid" class="cal-grid"></div>
+
+</div>
+
+</section>
+
+
+<section id="tasks" class="section">
+
+<div class="card">
+
+<div class="card-title">
+
+<div>
+<h2>✅ Smart Tasks</h2>
+<p class="small">Tasks are saved automatically.</p>
+</div>
+
+</div>
+
+<div class="task-form">
+
+<input id="taskName" placeholder="Task name">
+<input id="taskFrom" type="time">
+<input id="taskTo" type="time">
+
+<button class="primary" onclick="addTask()">
+Save
+</button>
+
+</div>
+
+<br>
+
+<div class="wrap">
+
+<button class="secondary" onclick="requestNotifications()">
+🔔 Enable reminders
+</button>
+
+<button class="secondary" onclick="clearCompleted()">
+🧹 Clear completed
+</button>
+
+</div>
+
+</div>
+
+<div id="taskList" class="task-list"></div>
+
+</section>
+
+
+<section id="pomodoro" class="section">
+
+<div class="card timer">
+
+<h2>🍅 Focus Timer</h2>
+
+<p class="small">Choose a study session.</p>
+
+<div class="wrap" style="justify-content:center;margin-top:15px">
+
+<button class="secondary" onclick="setTimer(25)">
+25 min
+</button>
+
+<button class="secondary" onclick="setTimer(50)">
+50 min
+</button>
+
+<button class="secondary" onclick="setTimer(5)">
+5 min
+</button>
+
+</div>
+
+<div class="timer-circle">
+
+<div class="timer-number" id="timerDisplay">
+25:00
+</div>
+
+</div>
+
+<div class="wrap" style="justify-content:center">
+
+<button class="primary" onclick="startTimer()">▶ Start</button>
+<button class="secondary" onclick="pauseTimer()">Ⅱ Pause</button>
+<button class="secondary" onclick="resetTimer()">↻ Reset</button>
+
+</div>
+
+<p id="timerStatus" class="small" style="margin-top:15px">
+Ready to focus.
+</p>
+
+</div>
+
+</section>
+
+
+<section id="flashcards" class="section">
+
+<div class="card">
+
+<div class="card-title">
+
+<h2>🧠 Flashcards</h2>
+
+<span id="cardCounter" class="small"></span>
+
+</div>
+
+<input id="fcQuestion" placeholder="Question / front">
+
+<textarea id="fcAnswer" style="margin-top:8px"
+placeholder="Answer / back"></textarea>
+
+<button class="primary" style="margin-top:8px"
+onclick="addFlashcard()">
++ Add Flashcard
+</button>
+
+</div>
+
+<div id="flashArea"></div>
+
+<div class="wrap" style="justify-content:center">
+
+<button class="secondary" onclick="prevCard()">
+← Previous
+</button>
+
+<button class="primary" onclick="flipCard()">
+Flip
+</button>
+
+<button class="secondary" onclick="nextCard()">
+Next →
+</button>
+
+<button class="secondary" onclick="deleteCurrentCard()">
+🗑 Delete Card
+</button>
+
+</div>
+
+</section>
+
+
+<section id="quiz" class="section">
+
+<div class="card">
+
+<div class="card-title">
+
+<div>
+<h2>🎯 Quiz Center</h2>
+
+<p class="small">
+A new random quiz every time.
+</p>
+
+</div>
+
+<span id="quizScore" class="small">
+</span>
+
+</div>
+
+<input id="quizTopic"
+placeholder="Choose topic: Biology, Physics, Maths, Chemistry...">
+
+<div class="wrap" style="margin-top:9px">
+
+<button class="primary" onclick="generateQuiz()">
+🎲 Generate Random Quiz
+</button>
+
+<button class="secondary" onclick="generateQuiz()">
+🔄 New Quiz
+</button>
+
+</div>
+
+<div id="quizArea" style="margin-top:18px"></div>
+
+</div>
+
+</section>
+
+
+<section id="analytics" class="section">
+
+<div class="card">
+
+<div class="card-title">
+<h2>📊 Study Analytics</h2>
+</div>
+
+<div id="analyticsContent"></div>
+
+</div>
+
+</section>
+
+
+<section id="backup" class="section">
+
+<div class="card">
+
+<div class="card-title">
+
+<div>
+<h2>💾 Your Data</h2>
+<p class="small">Everything stored locally can be backed up.</p>
+</div>
+
+</div>
+
+<div class="wrap">
+
+<button class="primary" onclick="exportData()">
+⬇️ Export Backup
+</button>
+
+<button class="secondary"
+onclick="document.getElementById('restore').click()">
+⬆️ Restore Backup
+</button>
+
+<input id="restore" type="file" accept=".json" hidden
+onchange="importData(event)">
+
+<button class="secondary" onclick="clearAllData()">
+🗑 Clear All Data
+</button>
+
+</div>
+
+<div class="card"
+style="margin-top:17px;background:var(--bg);box-shadow:none">
+
+<p class="small" style="line-height:1.7">
+Your notes, tasks, exams and flashcards
+are stored in this browser using local storage.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+</div>
+
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const todayKey=()=>{
+return new Date().toISOString().slice(0,10);
+};
+
+
+function escapeHTML(x){
+
+return String(x??"")
+.replaceAll("&","&amp;")
+.replaceAll("<","&lt;")
+.replaceAll(">","&gt;")
+.replaceAll('"',"&quot;")
+.replaceAll("'","&#039;");
+
+}
+
+
+function go(id,button){
+
+document.querySelectorAll(".section")
+.forEach(x=>x.classList.remove("active"));
+
+$(id).classList.add("active");
+
+document.querySelectorAll(".nav button")
+.forEach(x=>x.classList.remove("active"));
+
+if(button)button.classList.add("active");
+
+const titles={
+home:"Your learning cockpit 🚀",
+battle:"Study Battle 🎮",
+notes:"Smart Notes 📝",
+pyq:"PYQ Library 📚",
+countdown:"Exam Countdown ⏳",
+calendar:"Study Calendar 🗓️",
+tasks:"Smart Tasks ✅",
+pomodoro:"Focus Timer 🍅",
+flashcards:"Flashcards 🧠",
+quiz:"Quiz Center 🎯",
+analytics:"Study Analytics 📊",
+backup:"Backup & Data 💾"
+};
+
+$("pageTitle").innerText=titles[id];
+
+if(id==="calendar")renderCalendar();
+if(id==="pyq")renderExams();
+if(id==="countdown")renderExamsCountdown();
+if(id==="analytics")renderAnalytics();
+if(id==="flashcards")renderFlashcard();
+
+if(innerWidth<850)
+$("sidebar").classList.remove("open");
+
+}
+
+
+function toggleMenu(){
+$("sidebar").classList.toggle("open");
+}
+
+
+function toggleDark(){
+
+document.body.classList.toggle("dark");
+
+localStorage.setItem(
+"dark",
+document.body.classList.contains("dark")
+);
+
+}
+
+if(localStorage.getItem("dark")==="true")
+document.body.classList.add("dark");
+
+
+$("todayText").innerText=
+new Date().toLocaleDateString(undefined,{
+weekday:"long",
+day:"numeric",
+month:"long",
+year:"numeric"
+});
+
+
+let notes=JSON.parse(localStorage.getItem("notes")||"[]");
+let tasks=JSON.parse(localStorage.getItem("tasks")||"[]");
+let cards=JSON.parse(localStorage.getItem("cards")||"[]");
+let streakData=JSON.parse(localStorage.getItem("streak")||"{}");
+let examsCountdown=JSON.parse(localStorage.getItem("examsCountdown")||"[]");
+let battleBest=Number(localStorage.getItem("battleBest")||0);
+
+
+function saveAll(){
+
+localStorage.setItem("notes",JSON.stringify(notes));
+localStorage.setItem("tasks",JSON.stringify(tasks));
+localStorage.setItem("cards",JSON.stringify(cards));
+localStorage.setItem("streak",JSON.stringify(streakData));
+localStorage.setItem("examsCountdown",JSON.stringify(examsCountdown));
+localStorage.setItem("battleBest",battleBest);
+
+updateDashboard();
+
+}
+
+
+function recordStudy(){
+
+streakData[todayKey()]=true;
+saveAll();
+
+}
+
+
+function getStreak(){
+
+let count=0;
+let d=new Date();
+
+while(true){
+
+const key=d.toISOString().slice(0,10);
+
+if(!streakData[key])break;
+
+count++;
+d.setDate(d.getDate()-1);
+
+}
+
+return count;
+
+}
+
+
+function updateDashboard(){
+
+$("sNotes").innerText=notes.length;
+$("sTasks").innerText=tasks.length;
+$("sDone").innerText=tasks.filter(t=>t.done).length;
+$("sCards").innerText=cards.length;
+$("sStreak").innerText=getStreak();
+
+const percent=tasks.length?
+Math.round(tasks.filter(t=>t.done).length/tasks.length*100):0;
+
+$("heroProgress").innerText=percent+"%";
+
+$("bestScore").innerText=battleBest;
+
+}
+
+
+const tips=[
+"Use active recall instead of only rereading.",
+"Explain a difficult concept as if teaching someone younger.",
+"Practice questions reveal gaps quickly.",
+"Take short focused breaks.",
+"Review mistakes and understand why they happened."
+];
+
+
+function newTip(){
+$("tip").innerText=tips[Math.floor(Math.random()*tips.length)];
+}
+
+newTip();
+
+
+/* NOTES */
+
+function saveNote(){
+
+const title=$("noteTitle").value.trim();
+const content=$("noteContent").value.trim();
+
+if(!title||!content){
+alert("Enter both a title and note.");
+return;
+}
+
+notes.unshift({
+id:Date.now(),
+title,
+content,
+pinned:false,
+created:new Date().toLocaleString()
+});
+
+$("noteTitle").value="";
+$("noteContent").value="";
+
+recordStudy();
+renderNotes();
+
+}
+
+
+function renderNotes(){
+
+const search=($("noteSearch")?.value||"").toLowerCase();
+
+const filtered=notes
+.filter(n=>
+n.title.toLowerCase().includes(search)||
+n.content.toLowerCase().includes(search)
+)
+.sort((a,b)=>Number(b.pinned)-Number(a.pinned));
+
+$("notesGrid").innerHTML="";
+
+filtered.forEach(n=>{
+
+const el=document.createElement("div");
+
+el.className="note "+(n.pinned?"pinned":"");
+
+el.innerHTML=`
+
+<div class="card-title">
+
+<h3>${escapeHTML(n.title)}</h3>
+
+<button class="secondary"
+onclick="pinNote(${n.id})">
+${n.pinned?"📌":"📍"}
+</button>
+
+</div>
+
+<p>${escapeHTML(n.content)}</p>
+
+<div class="note-footer">
+
+<span class="small">${n.created}</span>
+
+<div class="row">
+
+<button class="secondary"
+onclick="editNote(${n.id})">
+Edit
+</button>
+
+<button class="danger"
+onclick="deleteNote(${n.id})">
+Delete
+</button>
+
+</div>
+
+</div>
+`;
+
+$("notesGrid").appendChild(el);
+
+});
+
+}
+
+
+function pinNote(id){
+
+const n=notes.find(x=>x.id===id);
+
+if(n)n.pinned=!n.pinned;
+
+saveAll();
+renderNotes();
+
+}
+
+
+function editNote(id){
+
+const n=notes.find(x=>x.id===id);
+
+if(!n)return;
+
+const title=prompt("Edit title",n.title);
+
+if(title===null)return;
+
+const content=prompt("Edit note",n.content);
+
+if(content===null)return;
+
+n.title=title;
+n.content=content;
+
+saveAll();
+renderNotes();
+
+}
+
+
+function deleteNote(id){
+
+if(!confirm("Delete this note?"))return;
+
+notes=notes.filter(n=>n.id!==id);
+
+saveAll();
+renderNotes();
+
+}
+
+renderNotes();
+
+
+/* TASKS */
+
+function addTask(){
+
+const name=$("taskName").value.trim();
+const from=$("taskFrom").value;
+const to=$("taskTo").value;
+
+if(!name||!from||!to){
+alert("Fill in task, start time and end time.");
+return;
+}
+
+tasks.push({
+id:Date.now(),
+name,
+from,
+to,
+date:todayKey(),
+done:false
+});
+
+$("taskName").value="";
+$("taskFrom").value="";
+$("taskTo").value="";
+
+recordStudy();
+renderTasks();
+saveAll();
+
+}
+
+
+function taskOverdue(t){
+
+if(t.done)return false;
+if(t.date!==todayKey())return false;
+
+const now=new Date();
+const [h,m]=t.to.split(":");
+
+const end=new Date();
+
+end.setHours(Number(h),Number(m),0,0);
+
+return now>end;
+
+}
+
+
+function toggleTask(id){
+
+const t=tasks.find(x=>x.id===id);
+
+if(!t)return;
+
+t.done=!t.done;
+
+if(t.done)recordStudy();
+
+saveAll();
+renderTasks();
+renderCalendar();
+
+}
+
+
+function deleteTask(id){
+
+tasks=tasks.filter(x=>x.id!==id);
+
+saveAll();
+renderTasks();
+renderCalendar();
+
+}
+
+
+function clearCompleted(){
+
+tasks=tasks.filter(x=>!x.done);
+
+saveAll();
+renderTasks();
+renderCalendar();
+
+}
+
+
+function editTask(id){
+
+const t=tasks.find(x=>x.id===id);
+
+if(!t)return;
+
+const name=prompt("Task name",t.name);
+if(name===null)return;
+
+const from=prompt("Start time HH:MM",t.from);
+if(from===null)return;
+
+const to=prompt("End time HH:MM",t.to);
+if(to===null)return;
+
+t.name=name;
+t.from=from;
+t.to=to;
+
+saveAll();
+renderTasks();
+
+}
+
+
+function renderTasks(){
+
+$("taskList").innerHTML="";
+
+[...tasks].reverse().forEach(t=>{
+
+const el=document.createElement("div");
+
+el.className=
+"task "+
+(t.done?"completed ":"")+
+(taskOverdue(t)?"overdue":"");
+
+el.innerHTML=`
+
+<div class="row">
+
+<button class="check"
+onclick="toggleTask(${t.id})">
+${t.done?"✓":""}
+</button>
+
+<div>
+
+<h3>${escapeHTML(t.name)}</h3>
+
+<p class="task-time">
+
+📅 ${t.date}
+&nbsp;
+⏰ ${t.from} → ${t.to}
+
+${taskOverdue(t)?" • ⚠️ OVERDUE":""}
+
+</p>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<button class="secondary"
+onclick="editTask(${t.id})">
+Edit
+</button>
+
+<button class="danger"
+onclick="deleteTask(${t.id})">
+Delete
+</button>
+
+</div>
+
+`;
+
+$("taskList").appendChild(el);
+
+});
+
+}
+
+renderTasks();
+
+
+async function requestNotifications(){
+
+if(!("Notification" in window)){
+
+alert("Notifications are not supported here.");
+return;
+
+}
+
+const permission=await Notification.requestPermission();
+
+if(permission==="granted"){
+
+new Notification("StudySphere 🔔",{
+body:"Study reminders are enabled."
+});
+
+}else{
+
+alert("Notification permission was not granted.");
+
+}
+
+}
+
+
+/* CALENDAR */
+
+let calDate=new Date();
+
+
+function changeMonth(n){
+
+calDate.setMonth(calDate.getMonth()+n);
+
+renderCalendar();
+
+}
+
+
+function renderCalendar(){
+
+const grid=$("calendarGrid");
+
+grid.innerHTML="";
+
+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
+.forEach(x=>{
+
+const e=document.createElement("div");
+
+e.className="cal-name";
+e.innerText=x;
+
+grid.appendChild(e);
+
+});
+
+const y=calDate.getFullYear();
+const m=calDate.getMonth();
+
+$("monthTitle").innerText=
+calDate.toLocaleDateString(undefined,{
+month:"long",
+year:"numeric"
+});
+
+const first=new Date(y,m,1).getDay();
+const total=new Date(y,m+1,0).getDate();
+
+for(let i=0;i<first;i++)
+grid.appendChild(document.createElement("div"));
+
+for(let d=1;d<=total;d++){
+
+const date=
+`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+
+const dayTasks=tasks.filter(t=>t.date===date);
+
+const el=document.createElement("div");
+
+el.className="cal-day";
+
+if(date===todayKey())
+el.classList.add("today");
+
+if(dayTasks.length)
+el.classList.add("has");
+
+el.innerHTML=`
+
+<strong>${d}</strong>
+
+${dayTasks.length?'<span class="dot"></span>':""}
+
+<div class="small">
+
+${dayTasks.length?
+dayTasks.length+
+" task"+
+(dayTasks.length>1?"s":""):
+""}
+
+</div>
+
+`;
+
+el.onclick=()=>{
+
+const name=prompt("Add a task for "+date);
+
+if(!name)return;
+
+tasks.push({
+id:Date.now(),
+name,
+from:"00:00",
+to:"23:59",
+date,
+done:false
+});
+
+saveAll();
+renderCalendar();
+renderTasks();
+
+};
+
+grid.appendChild(el);
+
+}
+
+}
+
+renderCalendar();
+
+
+/* PYQ */
+
+const exams=[
+
+["NEET","🩺","Medical entrance","NTA","https://neet.nta.nic.in/"],
+["JEE Main","⚙️","Engineering entrance","NTA","https://jeemain.nta.nic.in/"],
+["JEE Advanced","🚀","Advanced engineering","JEE Advanced","https://jeeadv.ac.in/"],
+["UPSC","🏛️","Civil Services","UPSC","https://www.upsc.gov.in/examinations/previous-question-papers"],
+["CA","📊","Chartered Accountancy","ICAI","https://www.icai.org/"],
+["CUET","🎓","University entrance","NTA","https://exams.nta.ac.in/CUET-UG/"],
+["GATE","🧠","Graduate engineering","GATE","https://gate2026.iitg.ac.in/"],
+["CAT","💼","Management entrance","IIM","https://iimcat.ac.in/"],
+["CLAT","⚖️","Law entrance","Consortium of NLUs","https://consortiumofnlus.ac.in/"],
+["NDA","🛡️","Defence entrance","UPSC","https://www.upsc.gov.in/examinations/previous-question-papers"],
+["SSC","📋","Staff Selection Commission","SSC","https://ssc.gov.in/"],
+["Banking","🏦","Banking examinations","IBPS","https://www.ibps.in/"],
+["CBSE","📘","School examinations","CBSE","https://www.cbse.gov.in/"]
+
+];
+
+
+function renderExams(){
+
+const q=($("examSearch")?.value||"").toLowerCase();
+
+$("examGrid").innerHTML="";
+
+exams
+.filter(e=>
+e[0].toLowerCase().includes(q)||
+e[3].toLowerCase().includes(q)
+)
+.forEach(e=>{
+
+const el=document.createElement("div");
+
+el.className="card exam";
+
+el.onclick=()=>showExam(e);
+
+el.innerHTML=`
+
+<div class="exam-icon">${e[1]}</div>
+
+<h3>${e[0]}</h3>
+
+<p class="small" style="margin-top:6px">
+${e[2]}
+</p>
+
+<p class="small" style="margin-top:12px">
+🌐 ${e[3]} official source
+</p>
+
+`;
+
+$("examGrid").appendChild(el);
+
+});
+
+}
+
+
+function showExam(e){
+
+$("pyqContent").innerHTML=`
+
+<div class="card">
+
+<button class="secondary" onclick="location.reload()">
+← Back
+</button>
+
+<br><br>
+
+<h2>${e[1]} ${e[0]} PYQ</h2>
+
+<p class="small">Choose the year.</p>
+
+<div class="year-grid">
+
+${Array.from({length:11},(_,i)=>2026-i)
+.map(y=>`
+
+<div class="year"
+onclick='openPYQ(${JSON.stringify(e)},${y})'>
+
+<strong>${y}</strong>
+
+<p class="small">📄 Official source</p>
+
+</div>
+
+`).join("")}
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+<h3>🌐 Official repository</h3>
+
+<p class="small" style="line-height:1.7;margin-top:7px">
+
+StudySphere directs you to the official
+exam authority rather than displaying
+unverified papers.
+
+</p>
+
+<br>
+
+<button class="primary"
+onclick="window.open('${e[4]}','_blank')">
+
+Open Official ${e[0]} Source
+
+</button>
+
+</div>
+
+`;
+
+}
+
+
+function openPYQ(e,year){
+
+window.open(e[4],"_blank");
+
+}
+
+renderExams();
+
+
+/* COUNTDOWN */
+
+function addExam(){
+
+const name=$("examName").value.trim();
+const date=$("examDate").value;
+
+if(!name||!date){
+
+alert("Enter an exam name and date.");
+return;
+
+}
+
+examsCountdown.push({
+id:Date.now(),
+name,
+date
+});
+
+$("examName").value="";
+$("examDate").value="";
+
+saveAll();
+renderExamsCountdown();
+
+}
+
+
+function daysUntil(date){
+
+const today=new Date();
+
+today.setHours(0,0,0,0);
+
+const target=new Date(date+"T00:00:00");
+
+return Math.ceil((target-today)/86400000);
+
+}
+
+
+function deleteExam(id){
+
+examsCountdown=examsCountdown.filter(e=>e.id!==id);
+
+saveAll();
+renderExamsCountdown();
+
+}
+
+
+function renderExamsCountdown(){
+
+const box=$("countdownGrid");
+
+if(!box)return;
+
+box.innerHTML="";
+
+if(!examsCountdown.length){
+
+box.innerHTML=`
+
+<div class="card">
+
+<h3>🎯 No exams added yet</h3>
+
+<p class="small" style="margin-top:7px">
+Add your next important exam above.
+</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+[...examsCountdown]
+.sort((a,b)=>new Date(a.date)-new Date(b.date))
+.forEach(e=>{
+
+const days=daysUntil(e.date);
+
+const el=document.createElement("div");
+
+el.className="exam-count "+(days<=7?"urgent":"safe");
+
+let status="";
+
+if(days<0)status="Exam has passed";
+else if(days===0)status="🔥 Exam is today!";
+else if(days<=7)status="⚠️ Less than a week";
+else status="You're still on track";
+
+el.innerHTML=`
+
+<h3>${escapeHTML(e.name)}</h3>
+
+<p class="small">📅 ${e.date}</p>
+
+<div class="days">
+${days<0?"Past":days}
+</div>
+
+<p class="small">
+${days>=0?"days remaining":"exam date passed"}
+</p>
+
+<p style="margin-top:10px">${status}</p>
+
+<button class="danger"
+style="margin-top:14px"
+onclick="deleteExam(${e.id})">
+Delete
+</button>
+
+`;
+
+box.appendChild(el);
+
+});
+
+}
+
+renderExamsCountdown();
+
+
+/* TIMER */
+
+let timerSeconds=25*60;
+let timerInterval=null;
+
+
+function setTimer(min){
+
+pauseTimer();
+
+timerSeconds=min*60;
+
+updateTimer();
+
+}
+
+
+function updateTimer(){
+
+const m=Math.floor(timerSeconds/60);
+const s=timerSeconds%60;
+
+$("timerDisplay").innerText=
+String(m).padStart(2,"0")+":"+
+String(s).padStart(2,"0");
+
+}
+
+
+function startTimer(){
+
+if(timerInterval)return;
+
+$("timerStatus").innerText="🔥 Focus mode running...";
+
+recordStudy();
+
+timerInterval=setInterval(()=>{
+
+timerSeconds--;
+
+updateTimer();
+
+if(timerSeconds<=0){
+
+pauseTimer();
+
+$("timerStatus").innerText=
+"🎉 Focus session complete!";
+
+}
+
+},1000);
+
+}
+
+
+function pauseTimer(){
+
+if(timerInterval){
+
+clearInterval(timerInterval);
+timerInterval=null;
+
+}
+
+$("timerStatus").innerText="Paused.";
+
+}
+
+
+function resetTimer(){
+
+pauseTimer();
+
+timerSeconds=25*60;
+
+updateTimer();
+
+$("timerStatus").innerText="Ready to focus.";
+
+}
+
+updateTimer();
+
+
+/* FLASHCARDS */
+
+let currentCard=0;
+let flipped=false;
+
+
+function addFlashcard(){
+
+const q=$("fcQuestion").value.trim();
+const a=$("fcAnswer").value.trim();
+
+if(!q||!a){
+
+alert("Enter both sides.");
+return;
+
+}
+
+cards.push({q,a});
+
+$("fcQuestion").value="";
+$("fcAnswer").value="";
+
+currentCard=cards.length-1;
+flipped=false;
+
+saveAll();
+renderFlashcard();
+
+}
+
+
+function renderFlashcard(){
+
+if(!cards.length){
+
+$("flashArea").innerHTML=`
+
+<div class="card"
+style="margin-top:15px;text-align:center">
+
+<p class="small">
+No flashcards yet.
+Create your first one above.
+</p>
+
+</div>
+
+`;
+
+$("cardCounter").innerText="0 cards";
+
+return;
+
+}
+
+if(currentCard>=cards.length)
+currentCard=cards.length-1;
+
+if(currentCard<0)
+currentCard=0;
+
+const c=cards[currentCard];
+
+$("cardCounter").innerText=
+`${currentCard+1} / ${cards.length}`;
+
+$("flashArea").innerHTML=`
+
+<div class="flash" onclick="flipCard()">
+
+<div>
+
+<p class="small">
+${flipped?"ANSWER":"QUESTION"}
+</p>
+
+<h2>${escapeHTML(flipped?c.a:c.q)}</h2>
+
+<p class="small" style="margin-top:20px">
+Tap to flip
+</p>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+
+function flipCard(){
+
+flipped=!flipped;
+renderFlashcard();
+
+}
+
+
+function nextCard(){
+
+if(!cards.length)return;
+
+currentCard=
+(currentCard+1)%cards.length;
+
+flipped=false;
+
+renderFlashcard();
+
+}
+
+
+function prevCard(){
+
+if(!cards.length)return;
+
+currentCard=
+(currentCard-1+cards.length)%cards.length;
+
+flipped=false;
+
+renderFlashcard();
+
+}
+
+
+/* NEW DELETE FLASHCARD */
+
+function deleteCurrentCard(){
+
+if(!cards.length){
+
+alert("There are no flashcards to delete.");
+
+return;
+
+}
+
+if(!confirm("Delete this flashcard?"))
+return;
+
+cards.splice(currentCard,1);
+
+if(currentCard>=cards.length)
+currentCard=cards.length-1;
+
+flipped=false;
+
+saveAll();
+renderFlashcard();
+
+}
+
+
+/* ==================================================
+   NEW RANDOM QUIZ SYSTEM
+================================================== */
+
+const quizBank=[
+
+{
+topic:"Biology",
+q:"Which organelle is known as the powerhouse of the cell?",
+o:["Nucleus","Mitochondria","Ribosome","Golgi body"],
+a:"Mitochondria"
+},
+
+{
+topic:"Biology",
+q:"Which blood cells mainly fight infections?",
+o:["Red blood cells","White blood cells","Platelets","Plasma"],
+a:"White blood cells"
+},
+
+{
+topic:"Biology",
+q:"Photosynthesis mainly takes place in which organelle?",
+o:["Chloroplast","Nucleus","Mitochondria","Vacuole"],
+a:"Chloroplast"
+},
+
+{
+topic:"Biology",
+q:"Which molecule carries genetic information?",
+o:["DNA","Glucose","Water","ATP"],
+a:"DNA"
+},
+
+{
+topic:"Biology",
+q:"Which part of the plant absorbs most water?",
+o:["Flower","Root hairs","Fruit","Stem"],
+a:"Root hairs"
+},
+
+{
+topic:"Physics",
+q:"What is the SI unit of force?",
+o:["Joule","Newton","Watt","Pascal"],
+a:"Newton"
+},
+
+{
+topic:"Physics",
+q:"What is the approximate speed of light in vacuum?",
+o:["3 × 10⁸ m/s","3 × 10⁶ m/s","3 × 10⁴ m/s","3 × 10² m/s"],
+a:"3 × 10⁸ m/s"
+},
+
+{
+topic:"Physics",
+q:"Which quantity is measured in ohms?",
+o:["Voltage","Resistance","Current","Power"],
+a:"Resistance"
+},
+
+{
+topic:"Physics",
+q:"What force opposes motion between surfaces?",
+o:["Gravity","Friction","Magnetism","Buoyancy"],
+a:"Friction"
+},
+
+{
+topic:"Physics",
+q:"What is the SI unit of energy?",
+o:["Newton","Joule","Watt","Volt"],
+a:"Joule"
+},
+
+{
+topic:"Chemistry",
+q:"What is the chemical symbol for sodium?",
+o:["S","Na","So","Sd"],
+a:"Na"
+},
+
+{
+topic:"Chemistry",
+q:"What is the pH of a neutral solution at room temperature?",
+o:["0","5","7","14"],
+a:"7"
+},
+
+{
+topic:"Chemistry",
+q:"Which gas is most abundant in Earth's atmosphere?",
+o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],
+a:"Nitrogen"
+},
+
+{
+topic:"Chemistry",
+q:"What is H₂O?",
+o:["Hydrogen peroxide","Water","Oxygen","Hydrogen"],
+a:"Water"
+},
+
+{
+topic:"Chemistry",
+q:"Which particle has a negative charge?",
+o:["Proton","Neutron","Electron","Nucleus"],
+a:"Electron"
+},
+
+{
+topic:"Maths",
+q:"What is 15²?",
+o:["125","200","225","250"],
+a:"225"
+},
+
+{
+topic:"Maths",
+q:"What is the value of 2⁵?",
+o:["10","16","25","32"],
+a:"32"
+},
+
+{
+topic:"Maths",
+q:"What is the sum of angles in a triangle?",
+o:["90°","180°","270°","360°"],
+a:"180°"
+},
+
+{
+topic:"Maths",
+q:"Which number is prime?",
+o:["21","27","29","33"],
+a:"29"
+},
+
+{
+topic:"Maths",
+q:"What is 144 ÷ 12?",
+o:["10","11","12","14"],
+a:"12"
+},
+
+{
+topic:"General",
+q:"Which is the largest planet in our Solar System?",
+o:["Earth","Mars","Jupiter","Saturn"],
+a:"Jupiter"
+},
+
+{
+topic:"General",
+q:"Which planet is called the Red Planet?",
+o:["Venus","Mars","Jupiter","Mercury"],
+a:"Mars"
+},
+
+{
+topic:"General",
+q:"How many continents are there?",
+o:["5","6","7","8"],
+a:"7"
+},
+
+{
+topic:"General",
+q:"What is the capital of India?",
+o:["Mumbai","New Delhi","Kolkata","Chennai"],
+a:"New Delhi"
+},
+
+{
+topic:"General",
+q:"Which ocean is the largest?",
+o:["Atlantic","Indian","Pacific","Arctic"],
+a:"Pacific"
+}
+
+];
+
+
+let currentQuiz=[];
+let quizAnswered=0;
+let quizTotal=0;
+
+
+function shuffleArray(array){
+
+const a=[...array];
+
+for(let i=a.length-1;i>0;i--){
+
+const j=Math.floor(Math.random()*(i+1));
+
+[a[i],a[j]]=[a[j],a[i]];
+
+}
+
+return a;
+
+}
+
+
+function generateQuiz(){
+
+const requested=
+$("quizTopic").value.trim().toLowerCase();
+
+let pool;
+
+if(requested){
+
+pool=quizBank.filter(q=>
+q.topic.toLowerCase().includes(requested)
+);
+
+if(!pool.length){
+
+pool=quizBank.filter(q=>
+q.topic.toLowerCase()==="general"
+);
+
+}
+
+}else{
+
+pool=quizBank;
+
+}
+
+currentQuiz=
+shuffleArray(pool).slice(
+0,
+Math.min(5,pool.length)
+);
+
+quizAnswered=0;
+quizTotal=currentQuiz.length;
+
+$("quizScore").innerText=
+"Score: 0 / "+quizTotal;
+
+$("quizArea").innerHTML="";
+
+currentQuiz.forEach((question,index)=>{
+
+const options=shuffleArray(question.o);
+
+const box=document.createElement("div");
+
+box.className="quiz-question";
+
+box.innerHTML=`
+
+<h3>
+Question ${index+1}
+</h3>
+
+<p style="margin-top:8px;line-height:1.5">
+${escapeHTML(question.q)}
+</p>
+
+<div class="quiz-options"></div>
+
+`;
+
+const optionsBox=
+box.querySelector(".quiz-options");
+
+options.forEach(option=>{
+
+const button=document.createElement("button");
+
+button.className="option";
+
+button.innerText=option;
+
+button.onclick=()=>{
+
+if(button.dataset.answered)
+return;
+
+button.dataset.answered="true";
+
+quizAnswered++;
+
+if(option===question.a){
+
+button.classList.add("correct");
+
+button.innerText+=" ✓";
+
+}else{
+
+button.classList.add("wrong");
+
+button.innerText+=" ✗";
+
+[...optionsBox.children].forEach(b=>{
+
+if(b.innerText===question.a)
+b.classList.add("correct");
+
+});
+
+}
+
+let score=0;
+
+document.querySelectorAll(".option.correct")
+.forEach(b=>{
+if(b.dataset.answered==="true")
+score++;
+});
+
+$("quizScore").innerText=
+"Answered: "+
+quizAnswered+
+" / "+
+quizTotal+
+" • Correct: "+
+score;
+
+if(quizAnswered===quizTotal){
+
+recordStudy();
+
+setTimeout(()=>{
+
+const finalCorrect=
+document.querySelectorAll(
+".option.correct"
+).length;
+
+$("quizScore").innerText=
+"🏆 Final Score: "+
+finalCorrect+
+" / "+
+quizTotal;
+
+},200);
+
+}
+
+};
+
+optionsBox.appendChild(button);
+
+});
+
+$("quizArea").appendChild(box);
+
+});
+
+}
+
+
+/* ANALYTICS */
+
+function renderAnalytics(){
+
+const total=tasks.length;
+
+const done=tasks.filter(x=>x.done).length;
+
+const percent=total?
+Math.round(done/total*100):0;
+
+const overdue=tasks.filter(taskOverdue).length;
+
+$("analyticsContent").innerHTML=`
+
+<div class="stats">
+
+<div class="stat">
+<h3>${total}</h3>
+<p>Total tasks</p>
+</div>
+
+<div class="stat">
+<h3>${done}</h3>
+<p>Completed</p>
+</div>
+
+<div class="stat">
+<h3>${percent}%</h3>
+<p>Completion rate</p>
+</div>
+
+<div class="stat">
+<h3>${overdue}</h3>
+<p>Overdue</p>
+</div>
+
+<div class="stat">
+<h3>${battleBest}</h3>
+<p>Battle high score</p>
+</div>
+
+</div>
+
+<div class="card"
+style="background:var(--bg);box-shadow:none">
+
+<h3>📈 Progress</h3>
+
+<div style="
+margin-top:15px;
+height:16px;
+background:var(--card);
+border-radius:20px;
+overflow:hidden">
+
+<div style="
+width:${percent}%;
+height:100%;
+background:linear-gradient(
+90deg,var(--primary),
+var(--secondary)
+)">
+</div>
+
+</div>
+
+<p class="small" style="margin-top:10px">
+
+${percent===100?
+"All current tasks complete! 🎉":
+"Keep going. Consistency beats one huge session."}
+
+</p>
+
+</div>
+
+<br>
+
+<div class="card"
+style="background:var(--bg);box-shadow:none">
+
+<h3>🔥 Study streak</h3>
+
+<p style="font-size:35px;margin-top:10px">
+${getStreak()} days
+</p>
+
+</div>
+
+`;
+
+}
+
+
+/* BACKUP */
+
+function exportData(){
+
+const data={
+notes,
+tasks,
+cards,
+streakData,
+examsCountdown,
+battleBest,
+exported:new Date().toISOString()
+};
+
+const blob=new Blob(
+[JSON.stringify(data,null,2)],
+{type:"application/json"}
+);
+
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement("a");
+
+a.href=url;
+a.download="studysphere-backup.json";
+
+a.click();
+
+URL.revokeObjectURL(url);
+
+}
+
+
+function importData(e){
+
+const file=e.target.files[0];
+
+if(!file)return;
+
+const reader=new FileReader();
+
+reader.onload=function(){
+
+try{
+
+const data=JSON.parse(reader.result);
+
+notes=data.notes||[];
+tasks=data.tasks||[];
+cards=data.cards||[];
+streakData=data.streakData||{};
+examsCountdown=data.examsCountdown||[];
+battleBest=Number(data.battleBest||0);
+
+saveAll();
+
+renderNotes();
+renderTasks();
+renderCalendar();
+renderFlashcard();
+renderExamsCountdown();
+updateDashboard();
+
+alert("Backup restored successfully.");
+
+}catch(err){
+
+alert("Invalid backup file.");
+
+}
+
+};
+
+reader.readAsText(file);
+
+}
+
+
+function clearAllData(){
+
+if(!confirm(
+"This will delete your notes, tasks, exams and flashcards. Continue?"
+))return;
+
+notes=[];
+tasks=[];
+cards=[];
+streakData={};
+examsCountdown=[];
+battleBest=0;
+
+localStorage.clear();
+
+saveAll();
+
+renderNotes();
+renderTasks();
+renderCalendar();
+renderFlashcard();
+renderExamsCountdown();
+updateDashboard();
+
+}
+
+
+/* BATTLE */
+
+const battleQuestions=[
+
+{q:"What is the basic unit of life?",o:["Atom","Cell","Organ","Tissue"],a:1},
+{q:"Which planet is known as the Red Planet?",o:["Earth","Venus","Mars","Jupiter"],a:2},
+{q:"What is 12 × 8?",o:["86","96","108","112"],a:1},
+{q:"Which gas do plants mainly use during photosynthesis?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:2},
+{q:"What is the square of 15?",o:["125","200","225","250"],a:2},
+{q:"Which organ pumps blood around the body?",o:["Liver","Heart","Lung","Kidney"],a:1},
+{q:"How many degrees are in a triangle?",o:["90°","180°","270°","360°"],a:1},
+{q:"Which is the largest planet?",o:["Earth","Mars","Jupiter","Saturn"],a:2},
+{q:"What is H₂O commonly called?",o:["Salt","Water","Hydrogen","Oxygen"],a:1},
+{q:"Which number is prime?",o:["21","27","29","33"],a:2},
+{q:"What is 2⁵?",o:["10","16","25","32"],a:3},
+{q:"Which blood cells help fight infections?",o:["Red blood cells","White blood cells","Platelets","Plasma"],a:1},
+{q:"What is the chemical symbol for gold?",o:["Ag","Fe","Au","Go"],a:2},
+{q:"Which force pulls objects toward Earth?",o:["Magnetism","Friction","Gravity","Pressure"],a:2},
+{q:"What is 144 ÷ 12?",o:["10","11","12","14"],a:2}
+
+];
+
+
+let battleScore=0;
+let battleIndex=0;
+let battleTime=60;
+let battleTimer=null;
+let battleLocked=false;
+
+
+function startBattle(){
+
+battleScore=0;
+battleIndex=0;
+battleTime=60;
+battleLocked=false;
+
+$("battleStart").style.display="none";
+$("battleEnd").style.display="none";
+$("battleGame").style.display="block";
+
+$("battleScore").innerText=0;
+$("battleTime").innerText=60;
+
+showBattleQuestion();
+
+clearInterval(battleTimer);
+
+battleTimer=setInterval(()=>{
+
+battleTime--;
+
+$("battleTime").innerText=battleTime;
+
+if(battleTime<=0)
+endBattle();
+
+},1000);
+
+}
+
+
+function showBattleQuestion(){
+
+battleLocked=false;
+
+const q=
+battleQuestions[
+battleIndex%battleQuestions.length
+];
+
+$("battleNumber").innerText=battleIndex+1;
+
+$("battleQuestion").innerText=q.q;
+
+$("battleProgress").style.width=
+Math.min(100,
+((battleIndex+1)/battleQuestions.length)*100
+)+"%";
+
+$("battleOptions").innerHTML="";
+
+q.o.forEach((option,i)=>{
+
+const b=document.createElement("button");
+
+b.className="battle-option";
+
+b.innerText=
+String.fromCharCode(65+i)+". "+option;
+
+b.onclick=()=>answerBattle(i,b);
+
+$("battleOptions").appendChild(b);
+
+});
+
+}
+
+
+function answerBattle(index,button){
+
+if(battleLocked)return;
+
+battleLocked=true;
+
+const q=
+battleQuestions[
+battleIndex%battleQuestions.length
+];
+
+const buttons=
+document.querySelectorAll(".battle-option");
+
+if(index===q.a){
+
+button.classList.add("good");
+
+battleScore+=10;
+
+$("battleScore").innerText=battleScore;
+
+}else{
+
+button.classList.add("bad");
+
+buttons[q.a].classList.add("good");
+
+}
+
+setTimeout(()=>{
+
+battleIndex++;
+
+if(battleTime>0)
+showBattleQuestion();
+
+},500);
+
+}
+
+
+function endBattle(){
+
+clearInterval(battleTimer);
+battleTimer=null;
+
+$("battleGame").style.display="none";
+$("battleEnd").style.display="block";
+
+$("finalScore").innerText=battleScore;
+
+if(battleScore>battleBest){
+
+battleBest=battleScore;
+
+localStorage.setItem("battleBest",battleBest);
+
+$("battleMessage").innerText=
+"🏆 NEW HIGH SCORE! Incredible work.";
+
+}else if(battleScore>=80){
+
+$("battleMessage").innerText=
+"🔥 Excellent speed and accuracy!";
+
+}else if(battleScore>=40){
+
+$("battleMessage").innerText=
+"👏 Good job! Try to beat your score.";
+
+}else{
+
+$("battleMessage").innerText=
+"💪 Keep practising. You can beat this.";
+
+}
+
+updateDashboard();
+
+}
+
+$("bestScore").innerText=battleBest;
+
+
+/* INIT */
+
+updateDashboard();
+renderNotes();
+renderTasks();
+renderCalendar();
+renderExams();
+renderExamsCountdown();
+renderFlashcard();
+renderAnalytics();
+
+</script>
+
+</body>
+</html>
